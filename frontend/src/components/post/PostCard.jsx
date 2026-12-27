@@ -2,9 +2,9 @@ import { memo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Box, Card, IconButton, ListItemIcon, Menu, MenuItem, Stack, Typography } from '@mui/material';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
-import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutlineRounded';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineRounded';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import LinkIcon from '@mui/icons-material/Link';
@@ -124,14 +124,14 @@ function PostCard({ post, onChange, onDelete, onActivity }) {
       )}
 
       {post.imagePath && (
-        <Box onDoubleClick={doubleTap} sx={{ position: 'relative', mt: 1.75, borderRadius: 4, overflow: 'hidden', bgcolor: 'action.hover', cursor: 'pointer', userSelect: 'none' }}>
+        <Box onDoubleClick={doubleTap} sx={{ position: 'relative', mt: 1.75, borderRadius: '18px', overflow: 'hidden', bgcolor: 'action.hover', cursor: 'pointer', userSelect: 'none' }}>
           <Box component="img" src={assetUrl(post.imagePath)} alt={post.text || `Photo by ${post.author.name}`} loading="lazy" sx={{ display: 'block', width: '100%', minHeight: 160, maxHeight: 540, objectFit: 'contain' }} />
           {burst > 0 && <FavoriteIcon key={burst} className="burst" sx={{ fontSize: 110, color: '#fff', filter: 'drop-shadow(0 6px 24px rgba(0,0,0,.5))', opacity: 0 }} />}
         </Box>
       )}
 
       {!isMine && (
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mt: 1.75, px: 1.5, py: 0.9, borderRadius: 3, border: '1px solid', borderColor: 'rgba(139,92,246,.4)', bgcolor: 'rgba(139,92,246,.12)' }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mt: 1.75, px: 1.5, py: 0.9, borderRadius: '14px', border: '1px solid', borderColor: 'rgba(139,92,246,.4)', bgcolor: 'rgba(139,92,246,.12)' }}>
           {post.likedByMe && iCommented ? <CheckCircleIcon fontSize="small" color="success" /> : <AutoAwesomeIcon fontSize="small" color="secondary" />}
           <Typography variant="body2" sx={{ fontWeight: 700 }}>
             {post.likedByMe && iCommented ? 'Liked and commented on this post' : 'Like + Comment to earn +5 Pts'}

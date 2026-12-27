@@ -11,7 +11,7 @@ function Comment({ comment }) {
   return (
     <Stack direction="row" spacing={1.25} sx={{ opacity: comment.pending ? 0.55 : 1 }}>
       <UserAvatar name={comment.name} username={comment.username} size={32} />
-      <Box sx={{ bgcolor: 'action.hover', borderRadius: 3, px: 1.5, py: 0.75, minWidth: 0 }}>
+      <Box sx={{ bgcolor: 'action.hover', borderRadius: '14px', px: 1.5, py: 0.75, minWidth: 0 }}>
         <Typography variant="body2" sx={{ fontWeight: 800 }}>
           @{comment.username}{' '}
           <Typography component="span" variant="caption" color="text.secondary">{timeAgo(comment.createdAt)}</Typography>

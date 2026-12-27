@@ -82,7 +82,7 @@ const CreatePost = forwardRef(function CreatePost({ onCreated, showBonus }, ref)
       <Typography variant="h6" component="h2">Create Post</Typography>
 
       {showBonus && (
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mt: 1.5, px: 1.5, py: 1, borderRadius: 3, color: 'warning.main', border: '1px solid rgba(245,158,11,.4)', bgcolor: 'rgba(245,158,11,.11)' }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mt: 1.5, px: 1.5, py: 1, borderRadius: '14px', color: 'warning.main', border: '1px solid rgba(245,158,11,.4)', bgcolor: 'rgba(245,158,11,.11)' }}>
           <StarsIcon fontSize="small" />
           <Typography variant="body2" sx={{ fontWeight: 700 }}>First post of the day gets +100 Points!</Typography>
         </Stack>
@@ -104,7 +104,7 @@ const CreatePost = forwardRef(function CreatePost({ onCreated, showBonus }, ref)
 
       {preview && (
         <Box sx={{ position: 'relative', mt: 1.5 }}>
-          <Box component="img" src={preview} alt="Selected upload" sx={{ width: '100%', maxHeight: 320, objectFit: 'cover', borderRadius: 3, display: 'block' }} />
+          <Box component="img" src={preview} alt="Selected upload" sx={{ width: '100%', maxHeight: 320, objectFit: 'cover', borderRadius: '14px', display: 'block' }} />
           <IconButton aria-label="Remove image" onClick={() => setImage(null)} sx={{ position: 'absolute', top: 8, right: 8, bgcolor: 'rgba(0,0,0,.6)', color: '#fff', '&:hover': { bgcolor: 'rgba(0,0,0,.8)' } }}>
             <CloseIcon fontSize="small" />
           </IconButton>

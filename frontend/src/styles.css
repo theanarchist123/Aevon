@@ -1,5 +1,6 @@
 /* Layout and animation that are clearer in plain CSS than in component props. */
 html { -webkit-tap-highlight-color: transparent; }
+a { text-decoration: none; }
 
 body {
   min-height: 100dvh;

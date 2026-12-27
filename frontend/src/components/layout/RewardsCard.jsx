@@ -8,7 +8,7 @@ function Task({ icon, tone, title, subtitle, badge, progress, onClick }) {
     <Box
       component={onClick ? 'button' : 'div'}
       onClick={onClick}
-      sx={{ display: 'block', width: '100%', textAlign: 'left', font: 'inherit', color: 'inherit', p: 1.5, borderRadius: 4, border: `1px solid ${tone}55`, bgcolor: `${tone}17`, cursor: onClick ? 'pointer' : 'default' }}
+      sx={{ display: 'block', width: '100%', textAlign: 'left', font: 'inherit', color: 'inherit', p: 1.5, borderRadius: '18px', border: `1px solid ${tone}55`, bgcolor: `${tone}17`, cursor: onClick ? 'pointer' : 'default' }}
     >
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <Box sx={{ width: 40, height: 40, flexShrink: 0, borderRadius: '50%', display: 'grid', placeItems: 'center', bgcolor: tone, color: '#fff' }}>{icon}</Box>
@@ -18,7 +18,7 @@ function Task({ icon, tone, title, subtitle, badge, progress, onClick }) {
         </Box>
         <Chip label={badge} size="small" sx={{ bgcolor: tone, color: '#fff', fontWeight: 800 }} />
       </Stack>
-      {progress !== undefined && <LinearProgress variant="determinate" value={progress} aria-label="Engagement progress" sx={{ mt: 1.25, height: 6, borderRadius: 3 }} />}
+      {progress !== undefined && <LinearProgress variant="determinate" value={progress} aria-label="Engagement progress" sx={{ mt: 1.25, height: 6, borderRadius: '14px' }} />}
     </Box>
   );
 }

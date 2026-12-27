@@ -45,7 +45,7 @@ export default function AuthPage() {
     <Box sx={{ minHeight: '100dvh', display: 'grid', alignItems: 'center', justifyContent: 'center', gridTemplateColumns: { xs: 'minmax(0, 440px)', md: 'minmax(0, 460px) minmax(0, 440px)' }, columnGap: 8, rowGap: 3, p: 2.5 }}>
       <Box>
         <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', justifyContent: { xs: 'center', md: 'flex-start' } }}>
-          <Box sx={{ width: 52, height: 52, borderRadius: 4, display: 'grid', placeItems: 'center', color: '#fff', background: 'linear-gradient(135deg,#1677ff,#7c3aed)', boxShadow: '0 12px 32px rgba(22,119,255,.45)' }}>
+          <Box sx={{ width: 52, height: 52, borderRadius: '18px', display: 'grid', placeItems: 'center', color: '#fff', background: 'linear-gradient(135deg,#1677ff,#7c3aed)', boxShadow: '0 12px 32px rgba(22,119,255,.45)' }}>
             <AutoAwesomeIcon />
           </Box>
           <Typography variant="h4" sx={{ fontWeight: 800 }}>Aevon</Typography>
@@ -56,7 +56,7 @@ export default function AuthPage() {
         </Typography>
         <Stack spacing={1.5} sx={{ mt: 3, display: { xs: 'none', md: 'flex' } }}>
           {PERKS.map(([emoji, text]) => (
-            <Card key={text} className="post-enter" sx={{ px: 2, py: 1.5, borderRadius: 4 }}>
+            <Card key={text} className="post-enter" sx={{ px: 2, py: 1.5, borderRadius: '18px' }}>
               <Typography sx={{ fontWeight: 700 }}><span aria-hidden>{emoji}</span>&nbsp;&nbsp;{text}</Typography>
             </Card>
           ))}

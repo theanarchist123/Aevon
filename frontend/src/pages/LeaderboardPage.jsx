@@ -31,7 +31,7 @@ export default function LeaderboardPage() {
               <ListItemButton key={leader.id} component={Link} to={`/u/${leader.id}`} divider={index < leaders.length - 1} sx={{ py: 1.5 }}>
                 <Box sx={{ width: 36, fontWeight: 800, fontSize: index < 3 ? 24 : 16 }}>{MEDALS[index] || index + 1}</Box>
                 <ListItemAvatar><UserAvatar name={leader.name} username={leader.username} /></ListItemAvatar>
-                <ListItemText primary={leader.name} secondary={`${leader.posts} posts · ${leader.likes} likes`} slotProps={{ primary: { fontWeight: 800 } }} />
+                <ListItemText primary={leader.name} secondary={`${leader.posts} post${leader.posts === 1 ? '' : 's'} · ${leader.likes} like${leader.likes === 1 ? '' : 's'}`} slotProps={{ primary: { fontWeight: 800 } }} />
                 <Typography color="primary" sx={{ fontWeight: 800 }}>{leader.score}</Typography>
               </ListItemButton>
             ))}
