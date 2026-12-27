@@ -1,0 +1,68 @@
+/* Layout and animation that are clearer in plain CSS than in component props. */
+html { -webkit-tap-highlight-color: transparent; }
+
+body {
+  min-height: 100dvh;
+}
+
+/* Soft colour glow behind the whole app. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60vw 50vh at 8% -5%, rgba(22, 119, 255, 0.16), transparent 70%),
+    radial-gradient(50vw 50vh at 100% 10%, rgba(139, 92, 246, 0.14), transparent 70%);
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 12px calc(96px + env(safe-area-inset-bottom));
+}
+.side, .rail { display: none; }
+.column { display: flex; flex-direction: column; gap: 16px; min-width: 0; width: 100%; max-width: 640px; margin: 0 auto; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+
+@media (min-width: 900px) {
+  .shell { grid-template-columns: 220px minmax(0, 1fr); padding: 24px 24px 48px; }
+  .side { display: block; }
+  .bottom-nav { display: none !important; }
+}
+@media (min-width: 1200px) {
+  .shell { grid-template-columns: 220px minmax(0, 1fr) 320px; }
+  .rail { display: block; }
+  .rail-inline { display: none; }
+}
+.sticky { position: sticky; top: 92px; }
+
+/* Horizontally scrollable filter pills */
+.pills { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.pills::-webkit-scrollbar { display: none; }
+
+.post-enter { animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.heart-pop { animation: pop 0.45s ease; }
+.burst {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+  animation: burst 0.8s ease forwards;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 40% { transform: scale(1.45); } }
+@keyframes burst {
+  0% { opacity: 0; transform: scale(0.3); }
+  30% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
