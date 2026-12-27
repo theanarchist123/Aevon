@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.vercel
+.mongo-data/
+# assignment brief and reference screenshots stay local
+*.pdf
+WhatsApp Image*
