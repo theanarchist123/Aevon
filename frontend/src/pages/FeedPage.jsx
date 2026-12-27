@@ -81,10 +81,10 @@ export default function FeedPage() {
           onActivity={refreshRewards}
           empty={
             query
-              ? { emoji: '🔍', title: 'No matches', subtitle: `Nothing found for “${query}”.` }
+              ? { title: 'No matches', subtitle: `Nothing found for “${query}”.` }
               : tab === 'following'
-                ? { emoji: '🤝', title: 'Nothing here yet', subtitle: 'Follow people to see their posts in this tab.' }
-                : { emoji: '📝', title: 'No posts yet', subtitle: 'Be the first to share something.', actionLabel: 'Create a post', onAction: compose }
+                ? { title: 'Nothing here yet', subtitle: 'Follow people to see their posts in this tab.' }
+                : { title: 'No posts yet', subtitle: 'Be the first to share something.', actionLabel: 'Create a post', onAction: compose }
           }
         />
       </main>

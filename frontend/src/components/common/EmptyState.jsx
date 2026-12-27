@@ -1,9 +1,10 @@
 import { Button, Card, Typography } from '@mui/material';
+import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
 
-export default function EmptyState({ emoji, title, subtitle, actionLabel, onAction }) {
+export default function EmptyState({ title, subtitle, actionLabel, onAction }) {
   return (
     <Card sx={{ p: 5, textAlign: 'center' }}>
-      <Typography sx={{ fontSize: 44 }} aria-hidden>{emoji}</Typography>
+      <ForumOutlinedIcon sx={{ fontSize: 40, mb: 1, color: 'text.secondary' }} />
       <Typography variant="h6">{title}</Typography>
       {subtitle && <Typography color="text.secondary">{subtitle}</Typography>}
       {actionLabel && (

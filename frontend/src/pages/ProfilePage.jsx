@@ -25,7 +25,7 @@ export default function ProfilePage() {
   }, [id, followingThem, user.following.length]);
 
   if (error) {
-    return <main className="column"><EmptyState emoji="🫥" title="Profile unavailable" subtitle={error} /></main>;
+    return <main className="column"><EmptyState title="Profile unavailable" subtitle={error} /></main>;
   }
   const ready = profile?.user.id === id;
 
@@ -33,7 +33,7 @@ export default function ProfilePage() {
     <main className="column">
       {ready ? (
         <Card>
-          <Box sx={{ height: 120, background: 'linear-gradient(120deg,#1677ff,#7c3aed 55%,#f4437a)' }} />
+          <Box sx={{ height: 120, bgcolor: '#17244d' }} />
           <Box sx={{ px: 3, pb: 3 }}>
             <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'flex-end', mt: -5.5 }}>
               <UserAvatar name={profile.user.name} username={profile.user.username} size={88} sx={{ border: '4px solid', borderColor: 'background.paper' }} />
@@ -56,7 +56,7 @@ export default function ProfilePage() {
       ) : (
         <Skeleton variant="rounded" height={300} />
       )}
-      <PostList feed={feed} onActivity={refreshRewards} empty={{ emoji: '📭', title: 'No posts yet' }} />
+      <PostList feed={feed} onActivity={refreshRewards} empty={{ title: 'No posts yet' }} />
     </main>
   );
 }

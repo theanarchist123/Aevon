@@ -26,7 +26,7 @@ export default function PostPage() {
   return (
     <main className="column">
       <Button component={Link} to="/" startIcon={<ArrowBackIcon />} sx={{ alignSelf: 'flex-start' }}>Back to feed</Button>
-      {error && <EmptyState emoji="🫥" title="Post unavailable" subtitle={error} />}
+      {error && <EmptyState title="Post unavailable" subtitle={error} />}
       {!error && !post && <PostSkeleton />}
       {post && <PostCard post={post} onChange={change} onDelete={() => navigate('/')} onActivity={refreshRewards} />}
     </main>

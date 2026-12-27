@@ -1,15 +1,10 @@
 import { memo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Box, Card, IconButton, ListItemIcon, Menu, MenuItem, Stack, Typography } from '@mui/material';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
-import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutlineRounded';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineRounded';
 import FavoriteIcon from '@mui/icons-material/Favorite';
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import LinkIcon from '@mui/icons-material/Link';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined';
 import { api, assetUrl } from '../../api/client.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useUi } from '../../context/UiContext.jsx';
@@ -17,7 +12,9 @@ import { timeAgo } from '../../utils/format.js';
 import FollowButton from '../common/FollowButton.jsx';
 import UserAvatar from '../common/UserAvatar.jsx';
 import CommentSection from './CommentSection.jsx';
+import EarnBar from './EarnBar.jsx';
 import LikersDialog from './LikersDialog.jsx';
+import PostActions from './PostActions.jsx';
 
 function PostCard({ post, onChange, onDelete, onActivity }) {
   const { user } = useAuth();
@@ -130,14 +127,7 @@ function PostCard({ post, onChange, onDelete, onActivity }) {
         </Box>
       )}
 
-      {!isMine && (
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mt: 1.75, px: 1.5, py: 0.9, borderRadius: '14px', border: '1px solid', borderColor: 'rgba(139,92,246,.4)', bgcolor: 'rgba(139,92,246,.12)' }}>
-          {post.likedByMe && iCommented ? <CheckCircleIcon fontSize="small" color="success" /> : <AutoAwesomeIcon fontSize="small" color="secondary" />}
-          <Typography variant="body2" sx={{ fontWeight: 700 }}>
-            {post.likedByMe && iCommented ? 'Liked and commented on this post' : 'Like + Comment to earn +5 Pts'}
-          </Typography>
-        </Stack>
-      )}
+      {!isMine && <EarnBar done={post.likedByMe && iCommented} />}
 
       {post.likesCount > 0 && (
         <Typography component="button" variant="body2" color="text.secondary" onClick={() => setShowLikers(true)} sx={{ mt: 1.5, p: 0, border: 0, background: 'none', cursor: 'pointer', font: 'inherit', fontSize: 14 }}>
@@ -145,23 +135,16 @@ function PostCard({ post, onChange, onDelete, onActivity }) {
         </Typography>
       )}
 
-      <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', mt: 1, pt: 1, borderTop: '1px solid', borderColor: 'divider', color: 'text.secondary' }}>
-        <Stack direction="row" sx={{ alignItems: 'center' }}>
-          <IconButton aria-label={post.likedByMe ? 'Unlike' : 'Like'} aria-pressed={post.likedByMe} onClick={() => setLiked(!post.likedByMe)} sx={{ color: post.likedByMe ? 'error.main' : 'inherit' }}>
-            {post.likedByMe ? <FavoriteIcon className="heart-pop" /> : <FavoriteBorderIcon />}
-          </IconButton>
-          <Typography sx={{ fontWeight: 700 }}>{post.likesCount}</Typography>
-        </Stack>
-        <Stack direction="row" sx={{ alignItems: 'center' }}>
-          <IconButton aria-label="Comments" aria-expanded={showComments} onClick={() => setShowComments((v) => !v)} sx={{ color: showComments ? 'primary.main' : 'inherit' }}>
-            <ChatBubbleOutlineIcon />
-          </IconButton>
-          <Typography sx={{ fontWeight: 700 }}>{post.commentsCount}</Typography>
-        </Stack>
-        <IconButton aria-label="Share" onClick={share} sx={{ color: 'inherit' }}>
-          <ShareOutlinedIcon />
-        </IconButton>
-      </Stack>
+      <PostActions
+        liked={post.likedByMe}
+        likes={post.likesCount}
+        comments={post.commentsCount}
+        commentsOpen={showComments}
+        showBonus={!isMine && !(post.likedByMe && iCommented)}
+        onLike={() => setLiked(!post.likedByMe)}
+        onComment={() => setShowComments((v) => !v)}
+        onShare={share}
+      />
 
       <CommentSection post={post} open={showComments} onOpen={() => setShowComments(true)} onChange={onChange} onActivity={onActivity} />
       {showLikers && <LikersDialog postId={post.id} onClose={() => setShowLikers(false)} />}

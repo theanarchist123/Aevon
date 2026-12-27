@@ -39,7 +39,7 @@ export default function AppShell() {
 
   return (
     <>
-      <AppBar position="sticky" color="transparent" elevation={0} sx={{ backdropFilter: 'blur(18px)', borderBottom: '1px solid', borderColor: 'divider', bgcolor: mode === 'dark' ? 'rgba(8,13,28,.78)' : 'rgba(255,255,255,.78)' }}>
+      <AppBar position="sticky" color="transparent" elevation={0} sx={{ backdropFilter: 'blur(18px)', borderBottom: '1px solid', borderColor: 'divider', bgcolor: mode === 'dark' ? 'rgba(10,15,29,.92)' : 'rgba(243,245,250,.92)' }}>
         <Toolbar sx={{ width: '100%', maxWidth: 1240, mx: 'auto', gap: 1 }}>
           <Typography variant="h5" component="h1" sx={{ flex: 1 }}>{title}</Typography>
           {rewards && (
@@ -68,7 +68,7 @@ export default function AppShell() {
                 <ListItemText primary={link.label} slotProps={{ primary: { fontWeight: 700 } }} />
               </ListItemButton>
             ))}
-            <Button variant="contained" size="large" fullWidth startIcon={<AddIcon />} onClick={compose} sx={{ mt: 2 }}>New post</Button>
+            <Button variant="outlined" size="large" fullWidth startIcon={<AddIcon />} onClick={compose} sx={{ mt: 2 }}>New post</Button>
           </Box>
         </nav>
         <Outlet context={{ rewards, refreshRewards: refresh }} />
@@ -81,7 +81,7 @@ export default function AppShell() {
           ))}
         </BottomNavigation>
       </Paper>
-      <IconButton className="bottom-nav" onClick={compose} aria-label="New post" sx={{ position: 'fixed', right: 16, bottom: 'calc(80px + env(safe-area-inset-bottom))', zIndex: 11, width: 58, height: 58, color: '#fff', background: 'linear-gradient(135deg,#1677ff,#7c3aed)', boxShadow: '0 10px 30px rgba(22,119,255,.5)' }}>
+      <IconButton className="bottom-nav" onClick={compose} aria-label="New post" sx={{ position: 'fixed', right: 16, bottom: 'calc(80px + env(safe-area-inset-bottom))', zIndex: 11, width: 58, height: 58, color: 'primary.main', bgcolor: 'background.default', border: '2px solid', borderColor: 'primary.main', '&:hover': { bgcolor: 'background.paper' } }}>
         <AddIcon />
       </IconButton>
     </>

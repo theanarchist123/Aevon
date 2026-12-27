@@ -36,7 +36,7 @@ export default function PostList({ feed, onActivity, empty }) {
       {!loading && !error && !posts.length && <EmptyState {...empty} />}
       {hasMore && <div ref={sentinel} style={{ height: 1 }} />}
       {!hasMore && !loading && posts.length > 0 && (
-        <Typography align="center" color="text.secondary" variant="body2">You're all caught up ✨</Typography>
+        <Typography align="center" color="text.secondary" variant="body2">You're all caught up</Typography>
       )}
     </>
   );

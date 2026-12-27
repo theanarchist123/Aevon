@@ -37,7 +37,7 @@ export default function RewardsCard({ rewards, onCompose }) {
           <Typography sx={{ fontWeight: 800, lineHeight: 1.25 }}>Daily Social Rewards</Typography>
           <Typography variant="caption" sx={{ opacity: 0.8 }}>Complete tasks to earn bonus points</Typography>
         </Box>
-        <Chip color="success" label={left ? `+${left} Pts Left` : 'All done 🎉'} sx={{ fontWeight: 800 }} />
+        <Chip color="success" label={left ? `+${left} Pts Left` : 'All done'} sx={{ fontWeight: 800 }} />
       </Stack>
       <Stack spacing={1.25} sx={{ p: 1.5 }}>
         <Task

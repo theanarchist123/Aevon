@@ -61,7 +61,7 @@ const CreatePost = forwardRef(function CreatePost({ onCreated, showBonus }, ref)
       setText('');
       setImage(null);
       onCreated(data.post);
-      notify('Your post is live 🎉');
+      notify('Your post is live');
     } catch (error) {
       notify(error.message, 'error');
     } finally {
@@ -124,7 +124,7 @@ const CreatePost = forwardRef(function CreatePost({ onCreated, showBonus }, ref)
           <Typography variant="caption" color="text.secondary" sx={{ ml: 1 }}>{MAX_LENGTH - text.length} left</Typography>
         )}
         <Box sx={{ flex: 1 }} />
-        <Button variant="contained" size="large" disabled={!canPost} onClick={submit} startIcon={posting ? <CircularProgress size={18} color="inherit" /> : <SendRoundedIcon />}>
+        <Button variant="outlined" color="inherit" size="large" disabled={!canPost} onClick={submit} startIcon={posting ? <CircularProgress size={18} color="inherit" /> : <SendRoundedIcon />}>
           Post
         </Button>
       </Stack>
